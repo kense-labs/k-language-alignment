@@ -12,5 +12,11 @@ fn main() {
     let bad = language_alignment::align_text(bad_s[..], t[..]);
     assert(!bad.ok && bad.rc == 2);
     assert(language_alignment::alignment_diagnostic(bad.rc) == "sentence length must be positive");
+
+    var empty_s: i64[>..] = [];
+    let b1 = language_alignment::align_text(empty_s[..], t[..]);
+    assert(!b1.ok && b1.rc == 1);
+    assert(language_alignment::alignment_diagnostic(0) == "ok");
+    assert(language_alignment::alignment_diagnostic(1) == "source and target sentence counts must be in 1..8");
     print("E2E OK");
 }

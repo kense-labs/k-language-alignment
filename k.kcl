@@ -1,6 +1,6 @@
 package {
     name = "language_alignment"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1759 K 双语文本对齐 (科学计算与智能 / 自然语言)"
