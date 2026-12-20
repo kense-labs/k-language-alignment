@@ -1,7 +1,7 @@
 namespace language_alignment;
 
 import std;
-import .internal.core;
+import .internal.language_alignment_core;
 
 struct AlignResult {
     ok:         bool = false,
@@ -35,15 +35,15 @@ fn align_text(src_lens: const i64[:], tgt_lens: const i64[:]) -> AlignResult {
             let cur = dp[i * cols + j];
             if cur >= inf { continue; }
             if i + 1 <= m && j + 1 <= n {
-                let c11 = cur + core::abs_i(src_lens[i] - tgt_lens[j]);
+                let c11 = cur + language_alignment_core::abs_i(src_lens[i] - tgt_lens[j]);
                 if c11 < dp[(i + 1) * cols + (j + 1)] { dp[(i + 1) * cols + (j + 1)] = c11; }
             }
             if i + 2 <= m && j + 1 <= n {
-                let c21 = cur + core::abs_i(src_lens[i] + src_lens[i + 1] - tgt_lens[j]) + 2;
+                let c21 = cur + language_alignment_core::abs_i(src_lens[i] + src_lens[i + 1] - tgt_lens[j]) + 2;
                 if c21 < dp[(i + 2) * cols + (j + 1)] { dp[(i + 2) * cols + (j + 1)] = c21; }
             }
             if i + 1 <= m && j + 2 <= n {
-                let c12 = cur + core::abs_i(src_lens[i] - (tgt_lens[j] + tgt_lens[j + 1])) + 2;
+                let c12 = cur + language_alignment_core::abs_i(src_lens[i] - (tgt_lens[j] + tgt_lens[j + 1])) + 2;
                 if c12 < dp[(i + 1) * cols + (j + 2)] { dp[(i + 1) * cols + (j + 2)] = c12; }
             }
             if i + 1 <= m {

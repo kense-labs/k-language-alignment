@@ -1,4 +1,4 @@
-namespace core;
+namespace language_alignment_core;
 
 import std;
 
