@@ -1,6 +1,6 @@
 # k-language-alignment
 
-K1759 · 双语文本对齐 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1759 · 双语文本对齐 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 基于长度代价动态规划的双语平行句段单调对齐器，寻找最小长度失配代价的 1:1 / 2:1 / 1:2 对齐路径。
 
@@ -11,7 +11,7 @@ K1759 · 双语文本对齐 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import language_alignment;`：
 
 ```sh
-k add kense-labs/k-language-alignment --version "^0.1.0"
+k add kense-labs/k-language-alignment --version "^0.1.1"
 k lock
 k audit
 ```
